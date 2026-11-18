@@ -1,24 +1,24 @@
-# Demographic Data Analysis
+# Greenspace Data Analysis
 
 **Contributor:** Caleb Jordan
-**Branch:** demographic-data
+**Branch:** greenspace-data
 
 ## Overview
 
-This portion of the project focuses on collecting and preparing demographic data to investigate potential inequalities in green space accessibility across North Carolina metropolitan areas.
+This portion of the project focuses on collecting and preparing greenspace data to investigate potential inequalities in green space accessibility across North Carolina metropolitan areas.
 
-Using U.S. Census Bureau data and Python, we will examine how demographic characteristics vary geographically and prepare these datasets for integration with green space and economic indicators.
+Using City greenspace data and Python, we will examine how greenspaces (public parks, green infrastructure networks, urban canopy) vary geographically and prepare these datasets for integration with demographic and economic indicators.
 
 ## Objectives
 
-1. Collect Census demographic data for North Carolina.
+1. Collect greenspace data for North Carolina.
 
-2. Examine variables including population, race, ethnicity, and age.
+2. Examine variables including public park boundaries, greenway trails, and tree points (to represent urban canopy).
 
-3. Clean and organize demographic data using Python and pandas.
+3. Clean and organize greenspace data using Python and pandas.
 
-4. Join Census data to geographic boundaries using GeoPandas.
+4. Join greenspace data to geographic boundaries using GeoPandas.
 
-5. Create maps visualizing demographic patterns across selected metropolitan areas.
+5. Create maps visualizing greenspace patterns across selected metropolitan areas (Charlotte, Raleigh, Greensboro).
 
 6. Prepare spatial datasets for the team's green space accessibility analysis.
