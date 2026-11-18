@@ -1,6 +1,6 @@
 # Greenspace Data Analysis
 
-**Contributor:** Caleb Jordan
+**Contributor:** Charlotte Strom
 **Branch:** greenspace-data
 
 ## Overview
@@ -19,6 +19,6 @@ Using City greenspace data and Python, we will examine how greenspaces (public p
 
 4. Join greenspace data to geographic boundaries using GeoPandas.
 
-5. Create maps visualizing greenspace patterns across selected metropolitan areas (Charlotte, Raleigh, Greensboro).
+5. Create maps visualizing greenspace patterns across selected metropolitan areas (Charlotte, Raleigh, Durham).
 
 6. Prepare spatial datasets for the team's green space accessibility analysis.
