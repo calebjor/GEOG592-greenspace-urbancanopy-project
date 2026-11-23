@@ -1,35 +1,30 @@
-## Initial Readme: Economic & Socioeconomic Analysis
+## Economic Data Analysis | NC Green Space Equity
 
-GEOG 592 — Final Project
-Contributor: Caroline DeGroodt
-Branch: economic-data 
+**Contributor:** Caroline DeGroodt
+**Branch:** economic-data
+**Course:** GEOG 592 — Fall 2026
 
 ## Overview
 
 This portion of the project focuses on collecting and analyzing economic and socioeconomic data across North Carolina to investigate potential relationships between economic conditions and access to urban green space.
 
-Using U.S. Census Bureau data and Python, we will examine how household income, poverty, and employment characteristics vary geographically.
-
-## Objectives
-
-1. Collect economic data for North Carolina census tracts.
-
-2. Examine median household income, poverty rates, and employment characteristics.
-
-3. Clean and organize economic data using Python and pandas.
-
-4. Join economic indicators to census tract geographic boundaries using GeoPandas.
-
-5. Calculate socioeconomic indicators and create maps of economic patterns.
-
-6. Prepare spatial datasets for integration with green space and demographic data.
+Using Python, pandas, and GeoPandas, we collected, cleaned, and analyzed economic data for 2,672 North Carolina census tracts. The resulting datasets and maps provide a foundation for comparing economic characteristics with green space availability and demographic patterns.
 
 ## Data Sources
 
-U.S. Census Bureau — 2020–2024 ACS 5-Year Estimates
+All economic estimates come from the 2024 American Community Survey (ACS) 5-Year Estimates, covering 2020–2024.
 
-NC Department of Commerce — Labor & Economic Analysis Division (LEAD)
+1. Median Household Income (B19013)
+   - Median annual household income
+2. Poverty Status (B17001)
+   - Population below the poverty threshold and population for whom poverty status is determined
+3. Employment Status (B23025)
+   - Civilian labor force and unemployed population
+4. 2024 TIGER/Line Census Tracts
+   - North Carolina geographic boundaries
 
-U.S. Bureau of Labor Statistics
+## Results
 
-U.S. Census Bureau — 2024 TIGER/Line Census Tracts
+The analysis produced three statewide choropleth maps showing median household income, poverty rates, and unemployment rates. Six additional maps examine household income and poverty rates in Mecklenburg, Wake, and Orange counties.
+
+**Data validation:** All 2,672 census tracts were preserved, with no unmatched geographic records or invalid geometries. Missing indicators include 38 income estimates, 32 poverty rates, and 28 unemployment rates.
