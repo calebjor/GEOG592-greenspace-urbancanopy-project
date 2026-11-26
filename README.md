@@ -1,24 +1,29 @@
-# Greenspace Data Analysis
+# Green Space Accessibility & Urban Canopy Equity in North Carolina
 
-**Contributor:** Charlotte Strom
-**Branch:** greenspace-data
+GEOG 592 | Fall 2026 | Final Project
 
-## Overview
+**Team Members:** Charlotte Strom, Caleb Jordan, Caroline DeGroodt
 
-This portion of the project focuses on collecting and preparing greenspace data to investigate potential inequalities in green space accessibility across North Carolina metropolitan areas.
+## Project Overview
 
-Using City greenspace data and Python, we will examine how greenspaces (public parks, green infrastructure networks, urban canopy) vary geographically and prepare these datasets for integration with demographic and economic indicators.
+Access to public green spaces is an important component of environmental equity, yet these resources are not always distributed equally across communities. Urban parks, community gardens, recreational areas, and tree canopy provide environmental and social benefits, but accessibility can vary depending on socioeconomic and demographic characteristics.
 
-## Objectives
+This project uses Python-based geospatial analysis to investigate the relationship between green space accessibility, urban tree canopy, and socioeconomic conditions across metropolitan areas in North Carolina.
 
-1. Collect greenspace data for North Carolina.
+By integrating demographic, economic, and environmental datasets, we aim to identify potential disparities in green space accessibility and highlight communities that may benefit from additional investment in public green infrastructure.
 
-2. Examine variables including public park boundaries, greenway trails, and tree points (to represent urban canopy).
+## Project Objectives
 
-3. Clean and organize greenspace data using Python and pandas.
+Our primary research question is: **How does access to public green space and urban tree canopy vary across North Carolina communities, and what relationships exist between accessibility and socioeconomic characteristics?**
 
-4. Join greenspace data to geographic boundaries using GeoPandas.
+To investigate this question, our project will:
 
-5. Create maps visualizing greenspace patterns across selected metropolitan areas (Charlotte, Raleigh, Durham).
+1. Map the distribution of public green spaces and urban tree canopy in selected North Carolina metropolitan areas.
 
-6. Prepare spatial datasets for the team's green space accessibility analysis.
+2. Integrate demographic and socioeconomic data to examine differences across communities.
+
+3. Measure distances between residential communities and accessible green spaces.
+
+4. Identify areas where low-income or historically marginalized populations may experience limited access to green infrastructure.
+
+5. Develop a flexible geospatial workflow that allows users to examine different metropolitan areas within North Carolina.
