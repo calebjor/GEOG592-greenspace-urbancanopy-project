@@ -1,0 +1,12 @@
+Measure,Result
+Original greenspace tracts,603
+Original demographic tracts,2672
+Original economic tracts,2672
+Integrated census tracts,603
+Unique integrated GEOIDs,603
+Unmatched demographic records,0
+Unmatched economic records,0
+Zero-population tracts,4
+Tracts with missing socioeconomic data,8
+Tracts with no recorded greenspace,115
+Invalid geometries,0
