@@ -48,6 +48,11 @@ Using City greenspace data, we will analyze patterns of park boundaries, greenwa
     - Location, species and size of street trees along with their ecosystem service benefits
     - Point layer
 
+10. City of Charlotte Boundaries- City of Charlotte Open Data Portal
+    - Political jurisdictions within Mecklenburg County, North Carolina
+    - Incorporated and unincorporated areas of the jurisdictions in Mecklenburg County
+    - Polygon layer
+
 ---------------------------------------------------------------------------------
 
 ## Source Links
@@ -69,3 +74,7 @@ Using City greenspace data, we will analyze patterns of park boundaries, greenwa
 (8) https://live-durhamnc.opendata.arcgis.com/datasets/c754d7bd748f49ceaaf60bd84bc6f2a7/about
 
 (9) https://live-durhamnc.opendata.arcgis.com/datasets/58d3bc8776804c2baa87a0688975e72f/explore?filters=eyJwcmVzZW50IjpbIlRyZWUiXX0%3D&location=35.978500%2C-78.894250%2C11&showTable=true
+
+(10) https://data.charlottenc.gov/datasets/841da297551d4d2a8430bcde7385749d/explore?location=35.260950%2C-80.808000%2C9&showTable=true
+
+
