@@ -267,3 +267,7 @@ municipal open-data sources.
 
 AI-assisted outputs were reviewed using notebook results and data
 validation checks so each member of the team understood how the code worked and what the results conveyed
+
+## Results and Evaluation
+
+See our [Results and Evaluation Report](final_analysis/results.md) for the project's findings, figures, validation procedures, and limitations.
