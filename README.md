@@ -8,7 +8,8 @@ GEOG 592 | Fall 2026 | Final Project
 
 Access to public green spaces is an important component of environmental equity. Urban parks, recreational trails, and trees provide environmental and social benefits, including opportunities for recreation, improved environmental conditions, and potential reductions in exposure to urban heat. However, these resources are not necessarily distributed equally across communities.
 
-This project uses Python-based geospatial analysis to investigate relationships between mapped green infrastructure and socioeconomic and demographic characteristics across three North Carolina metropolitan study areas: Charlotte, Raleigh, and Durham.
+This project uses Python-based geospatial analysis to investigate relationships between mapped green infrastructure and socioeconomic and demographic characteristics across three North Carolina metropolitan study areas: Charlotte, Raleigh, and Durham. A command-line interface allows users to select environmental and socioeconomic variables directly from the terminal. Our script automatically retrieves the relevant variables, classifies the data, generates bivariate maps, and exports the resulting visualization without requiring users to modify the underlying Python code.
+
 
 We integrated municipal greenspace inventories with economic and demographic information from the U.S. Census Bureau to examine differences in recorded green infrastructure across census tracts.
 
@@ -80,7 +81,15 @@ Jupyter notebooks provide an organized record of our analytical process, includi
 
 5. Statistical Analysis and Visualization
 
-Python allowed us to calculate descriptive statistics, standardized infrastructure indicators, and Spearman rank correlations. Matplotlib was used to create statistical charts and geographic visualizations that communicate the relationships observed in our data.
+Python allowed us to calculate descriptive statistics, standardized infrastructure indicators, and Spearman rank correlations. Matplotlib was used to create statistical charts, choropleth maps, and bivariate visualizations that illustrate spatial relationships between greenspace distribution and socioeconomic characteristics. Reusable mapping functions automate data classification, cartographic formatting, legend generation, and figure export, ensuring consistency across visualizations.
+
+6. Reusability, Adaptability, and User Accessibility
+
+Using Python's argparse library, we developed a command-line interface that allows users to select greenspace and socioeconomic or demographic indicators from the terminal. The application automatically generates and exports bivariate choropleth maps without requiring users to modify the underlying code or repeat data processing.
+
+The mapping function can also be imported directly into our Jupyter notebooks, eliminating redundant code and improving maintainability. This modular structure allows users to explore different greenspace equity questions efficiently and provides a foundation for future workflow expansion.
+
+Terminal Command Example: python3 final_analysis/equity_map.py parks poverty
 
 ## Required Packages
 
@@ -117,15 +126,35 @@ pyogrio
 jupyterlab
 - Running and documenting Python notebooks
 
+requests
+
+- Retrieving demographic and socioeconomic data through the U.S. Census API.
+
+pyproj
+
+- Coordinate reference system management and geographic coordinate transformations. This is also a dependency of GeoPandas.
+
+jinja2
+
+- Formatting and styling analytical summary tables in Jupyter notebooks.
+
+ipykernel
+
+- Executing Python code within Jupyter notebooks, including through VS Code.
+
 ## Installation
 
-Install the primary dependencies using:
+Install the required Python packages by running the following command from the root directory of the repository:
 
-python -m pip install pandas geopandas numpy matplotlib scipy shapely pyogrio jupyterlab
+python -m pip install -r requirements.txt
 
-- A Python environment with compatible geospatial library versions is required.
+A Python environment with compatible geospatial library versions is required.
 
-- Some source-processing notebooks may require additional dependencies depending on their specific input formats. Users should check the import cells of individual notebooks before running the entire workflow.
+All primary external dependencies are listed in the requirements.txt file.
+
+Python standard library modules, including argparse, pathlib, sys, and getpass, do not require separate installation.
+
+Some source-processing notebooks may require additional dependencies depending on their specific input formats.
 
 ## Repository Structure
 
@@ -225,40 +254,76 @@ Census tract boundaries were obtained from the U.S. Census Bureau's 2024 TIGER/L
 
 ## How to Run
 
-Install the required packages listed above, open the repository in
-VS Code, and run these notebooks in order:
+### Option 1: Complete Analytical Workflow
 
-1. `final_analysis/notebooks/01_combine_datasets.ipynb`
-   Joins processed datasets using Census tract GEOIDs.
-2. `final_analysis/notebooks/02_spatial_equity_analysis.ipynb`
-   Calculates greenspace indicators and statistical relationships.
-3. `final_analysis/notebooks/03_final_maps.ipynb`
-   Generates final maps and figures.
+Install the required packages listed above, open the repository in VS Code, and run the following notebooks in order:
 
-**Inputs:** Processed datasets in the `greenspaces/`, `economics/`,
-and `demographics/` data/processed folders.
+1. final_analysis/notebooks/01_combine_datasets.ipynb
+Joins processed greenspace, economic, and demographic datasets using Census tract GEOIDs.
 
-**Outputs:** Integrated GeoPackage in `final_analysis/data/processed/`,
-with figures and tables in `final_analysis/outputs/`.
+2. final_analysis/notebooks/02_spatial_equity_analysis.ipynb
+Calculates standardized greenspace indicators, statistical relationships, and potential greenspace equity disparities.
 
-Preserve the repository's folder structure and notebook working directories.
+3. final_analysis/notebooks/03_final_maps.ipynb
+Generates choropleth maps, bivariate maps, statistical charts, and final figures.
+
+**Inputs:** Processed datasets in the greenspaces/, economics/, and demographics/ data/processed folders.
+
+**Outputs:** Integrated and analyzed GeoPackages in final_analysis/data/processed/, with figures and tables in final_analysis/outputs/.
+
+Preserve the repository's folder structure and notebook working directories to ensure proper file access.
+
+### Option 2: Command-Line Interface
+
+Once the integrated spatial equity analysis dataset has been generated, users can create customized bivariate choropleth maps directly from the terminal without rerunning the notebooks or modifying the underlying code.
+
+From the root directory of the repository, run:
+
+**python3 final_analysis/equity_map.py parks poverty**
+
+The application accepts two arguments:
+
+**Greenspace indicator:** parks, trails, or trees
+
+**Socioeconomic or demographic indicator:** poverty, income, unemployment, population, youth, white, black, asian, or hispanic
+
+To view all available arguments and instructions, run:
+
+**python3 final_analysis/equity_map.py --help**
+
+The application automatically classifies the selected indicators, generates a bivariate choropleth map across the three study areas, and exports the resulting figure to final_analysis/outputs/maps/.
 
 ## Usage Example
 
-Our program identified 109 census tracts where relatively low recorded greenspace overlapped with socioeconomic disadvantage.
+**Generating Customized Bivariate Maps**
 
-- [Example Notebook](final_analysis/notebooks/03_final_maps.ipynb)
-- [Resulting Map](final_analysis/outputs/maps/13_potential_greenspace_disadvantages.png)
+Users can explore additional relationships between greenspace distribution and socioeconomic or demographic characteristics by changing the command-line arguments.
 
-These are exploratory findings, not confirmed accessibility disparities.
+**Examples:**
+
+1. Park coverage and poverty
+
+python3 final_analysis/equity_map.py parks poverty
+
+2. Trail density and unemployment
+
+python3 final_analysis/equity_map.py trails unemployment
+
+3. Municipal tree density and household income
+
+python3 final_analysis/equity_map.py trees income
+
+With three greenspace indicators and nine socioeconomic or demographic indicators, the application supports 27 unique indicator combinations.
+
+Each map classifies indicators relative to their respective study area, allowing users to explore local spatial patterns and potential relationships.
+
+Interpretation: These results represent exploratory findings rather than confirmed accessibility disparities. Municipal inventory coverage varies across study areas, recorded tree density does not directly measure tree canopy coverage, and statistical relationships do not establish causation.
 
 ## Contributions and Acknowledgments
 
 - **Caleb Jordan:** Demographic data retrieving, cleaning, and spatial analysis... Greenspace data cleaning, repository organization, and documentation.
-- **Charlotte Strom:** Greenspace data contributions, spatial equity
-  analysis, and statistical evaluation.
-- **Caroline DeGroodt:** Economic data analysis, final mapping,
-  and visualization.
+- **Charlotte Strom:** Greenspace data contributions, spatial equity analysis, statistical evaluation, and bivariate map generation.
+- **Caroline DeGroodt:** Economic data retrieving and analysis, final mapping, visualization, Command Line Interface and bivariate map generation, documentation contributions
 
 **Data:** U.S. Census Bureau and Charlotte, Raleigh, and Durham
 municipal open-data sources.

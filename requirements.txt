@@ -1,0 +1,12 @@
+pandas
+geopandas
+numpy
+matplotlib
+scipy
+shapely
+pyogrio
+pyproj
+requests
+jinja2
+jupyterlab
+ipykernel

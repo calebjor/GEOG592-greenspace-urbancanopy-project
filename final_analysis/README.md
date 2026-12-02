@@ -5,7 +5,7 @@ GEOG 592 | Fall 2026
 
 ## Overview
 
-This directory contains the final combined analysis for the NC Green Space Equity Project. Our goal is to investigate relationships between urban greenspace infrastructure, socioeconomic conditions, and demographic characteristics across Charlotte, Raleigh, and Durham, North Carolina.
+This directory contains the final combined analysis for the NC Green Space Equity Project. Our goal is to create a reusable tool that allows viewers to investigate relationships between urban greenspace infrastructure, socioeconomic conditions, and demographic characteristics across Charlotte, Raleigh, and Durham, North Carolina.
 
 The final analysis will combine three independently developed datasets:
 
@@ -75,9 +75,9 @@ File: notebooks/03_final_maps.ipynb
 - This notebook creates the final figures for the project report and presentation.
 
 Primary tasks:
+- Create a reusable bivariate mapping function that utilizes the terminal.
 - Produce greenspace distribution choropleth maps.
 - Map socioeconomic conditions and demographic patterns.
-- Visualize supported relationships between greenspace and community characteristics.
 - Create statistical comparison charts.
 - Apply consistent titles, legends, units, and geographic references.
 - Export final maps and graphics.
